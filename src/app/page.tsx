@@ -3,6 +3,7 @@
 import { useState, useRef } from "react";
 import Image from "next/image";
 import { ChevronRight, ChevronDown, Sparkles, AlertCircle, CheckCircle2 } from "lucide-react";
+import { validatePhoneNumber } from "@/lib/utils";
 
 const BRAND = "#49392F";
 const MUTED = "#9A8F82";
@@ -38,19 +39,15 @@ export default function HomePage() {
   const inputRef = useRef<HTMLInputElement>(null);
   const section2Ref = useRef<HTMLDivElement>(null);
 
-  const validatePhone = (p: string) => {
-    const cleaned = p.replace(/\D/g, "");
-    return cleaned.startsWith("0");
-  };
-
   const scrollToNext = () => {
     section2Ref.current?.scrollIntoView({ behavior: "smooth" });
   };
 
   const handleSubmit = async () => {
     setError("");
-    if (!validatePhone(phone)) {
-      setError("Nomor WhatsApp harus diawali angka 0, bukan 62.");
+    const phoneCheck = validatePhoneNumber(phone);
+    if (!phoneCheck.valid) {
+      setError(phoneCheck.error!);
       inputRef.current?.focus();
       return;
     }
@@ -237,7 +234,7 @@ export default function HomePage() {
                   )}
                 </p>
                 <p className="text-slate-600 text-[11px] leading-relaxed mt-3 italic bg-slate-100 p-3 rounded-lg border border-slate-200">
-                  Pemenang Kopi Gratis Setahun akan diundi secara acak dari seluruh pendaftar 1 minggu sebelum Grand Opening. Pantau Instagram kami untuk pengumumannya!
+                  Pemenang Kopi Gratis setahun akan diundi secara acak dari seluruh pendaftar 1 minggu sebelum Grand Opening. Pantau Instagram kami untuk promo & info selanjutnya!
                 </p>
 
                 <div className="w-full mt-5 pt-4 border-t border-slate-200">
