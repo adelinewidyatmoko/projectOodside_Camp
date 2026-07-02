@@ -231,7 +231,7 @@ export default function HomePage() {
                 </h3>
                 <p className="text-slate-700 text-xs leading-relaxed mt-2 px-2 font-medium">
                   {submitted.scanOrder ? (
-                    <>Data kamu berhasil disimpan dan kamu no undian ke <span className="text-amber-600 font-extrabold text-sm">#{submitted.scanOrder}</span>.</>
+                    <>Data kamu berhasil disimpan dan kamu no undian ke <span className="text-amber-600 font-extrabold text-sm">#{submitted.scanOrder}</span></>
                   ) : (
                     <>Data kamu berhasil disimpan.</>
                   )}
