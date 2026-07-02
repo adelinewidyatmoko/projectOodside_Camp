@@ -127,10 +127,10 @@ export default function HomePage() {
           {/* Congratulations Counter */}
           {scanCount !== null && scanCount > 0 && (
             <div className="w-full bg-white/70 backdrop-blur-md border border-white/60 p-5 rounded-2xl mb-6 shadow-xl">
-              <p className="text-amber-600 text-xs font-bold tracking-widest uppercase mb-1">🎉 Congratulations!</p>
+              <p className="text-xs font-bold tracking-widest uppercase mb-1" style={{ color: MUTED }}>🎉 Congratulations!</p>
               <p className="text-lg font-bold leading-tight" style={{ color: BRAND }}>
                 Kamu adalah orang ke-
-                <span className="text-amber-600 text-xl font-extrabold mx-1">
+                <span className="text-xl font-extrabold mx-1" style={{ color: MUTED }}>
                   {scanCount.toLocaleString("id-ID")}
                 </span>
                 <br />yang sudah scan QR ini.
@@ -187,7 +187,7 @@ export default function HomePage() {
             {alreadyPlayed ? (
               <span>Oops! Kamu Sudah<br /><span style={{ color: "#614331" }}>Terdaftar</span></span>
             ) : submitted ? (
-              <span>Kamu Sudah<br /><span className="text-emerald-600">Terdaftar!</span></span>
+              <span>Kamu Sudah<br /><span style={{ color: MUTED }}>Terdaftar!</span></span>
             ) : (
               <span>Daftar Undian<br /><span className="font-medium text-lg block mt-1" style={{ color: BRAND }}>Voucher Kopi Gratis Setahun Menanti.</span></span>
             )}
